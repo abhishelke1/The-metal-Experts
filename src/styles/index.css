@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  --color-graphite-950: #111315;
+  --color-graphite-900: #171A1D;
+  --color-graphite-800: #212529;
+  --color-graphite-700: #2E3338;
+  --color-graphite-600: #43484D;
+
+  --color-spark-400: #EB7D45;
+  --color-spark-500: #D8662C;
+  --color-spark-600: #B84F1B;
+  --color-spark-text: #A94514;
+
+  --color-steel-300: #B7B8B4;
+  --color-steel-400: #9D9F9B;
+  --color-steel-500: #5A5D5E;
+  --color-steel-600: #46494B;
+
+  --color-warm-50: #F3F1EC;
+  --color-warm-100: #E8E5DE;
+  --color-warm-200: #DCD8CE;
+  --color-warm-rule: #C6C1B5;
+
+  --font-display: 'Barlow Condensed', 'Noto Sans Devanagari', sans-serif;
+  --font-sans: 'IBM Plex Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--tme-warm-100);
+    color: var(--tme-graphite-900);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tme-spark-500);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   Architectural & Fabrication Surface Motifs (Inspired by TME Logo Chamfers)
+   ========================================================================== */
+
+/* Subtle millimeter drafting grid on light editorial surfaces */
+.bg-drafting-grid {
+  background-color: var(--tme-warm-100);
+  background-image:
+    linear-gradient(to right, rgba(23, 26, 29, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 26, 29, 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Subtle engineering grid on graphite dark steel surfaces */
+.bg-steel-grid {
+  background-color: var(--tme-graphite-900);
+  background-image:
+    linear-gradient(to right, rgba(183, 184, 180, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(183, 184, 180, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Precision 45-degree industrial chamfer (echoing the TME logo M/T/E bevels) */
+.chamfer-tr {
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+.chamfer-corners {
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+}
+
+.chamfer-btn {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+/* Devanagari display headlines need slightly tighter line-height without clipping upper matras */
+html[lang='mr'] .display-heading,
+html[lang='hi'] .display-heading {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+  text-transform: none;
+}
+
+/* Skip to main content accessibility link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 100;
+  background: var(--tme-spark-500);
+  color: var(--tme-graphite-950);
+  padding: 0.625rem 1rem;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
